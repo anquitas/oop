@@ -7,6 +7,21 @@ use App\Models\Admin;
 use App\Models\RegularUser;
 use App\Services\AuthService;
 
+use App\Core\Database;
+
+
+// DATABASE INIT ---
+
+// 1. Get the shared database connection
+$pdo = Database::getConnection();
+
+// 2. Pass it to the AuthService
+$authService = new AuthService($pdo);
+
+
+
+
+
 // STEPS ---
 
 // TODO: make the new user creation work with auth service
