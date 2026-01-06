@@ -5,7 +5,9 @@ require 'autoload.php';
 
 use App\Models\Admin;
 use App\Models\RegularUser;
+
 use App\Services\AuthService;
+use App\Services\TestService; // Import the new test service
 
 use App\Core\Database;
 
@@ -17,8 +19,11 @@ $pdo = Database::getConnection();
 
 // 2. Pass it to the AuthService
 $authService = new AuthService($pdo);
+$testService = new TestService($pdo);
 
-
+// echo $testService->findUserByName("Test");
+echo $testService->listAllUsers();
+// echo $testService->testInsertUser('test3', 'test3@mail.com', 'password123', 'User');
 
 
 
@@ -44,3 +49,5 @@ echo $authService->authenticate($user, "bob@example.com", "newpassword") . "<br>
 // Admin Logout
 echo $admin->logout();
 ?>
+
+
