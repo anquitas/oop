@@ -42,6 +42,7 @@ $authService = new AuthService($pdo);
  
 // regular  Login
 echo $authService->authenticate("test@mail.com", "password123") . "<br>";
+echo $authService->register("test4", "test4@mail.com", "password123") . "<br>";
 
 // session check
 print_r($_SESSION);
