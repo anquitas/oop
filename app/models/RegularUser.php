@@ -8,6 +8,7 @@ use App\Core\AuthInterface;
 
 // CLASS DEF --- RegularUser, AbstractUser, AuthInterface
 class RegularUser extends AbstractUser implements AuthInterface {
+	
 
 	// METHOD OVERRIDES ---
 	public function userRole() { // fra AbstractUser
@@ -16,14 +17,17 @@ class RegularUser extends AbstractUser implements AuthInterface {
 
  
 	public function login($email, $password) { // fra AuthInterface
-    	if ($email === $this->email && password_verify($password, $this->password)) {
-        	return "User logged in successfully.";
-    	}
-    	return "Invalid credentials.";
+    	// We no longer need the 'if' check here because AuthService did it.
+    // Instead, we perform "Success" actions:
+    $_SESSION['user_id'] = $this->email; // Example of starting a session
+    $_SESSION['role'] = $this->userRole();
+    
+    return "User " . $this->name . " logged in successfully.";
 	}
 
  
 	public function logout() { // fra AuthInterface
+			$_SESSION = [];
     	return "User logged out.";
 	}
 

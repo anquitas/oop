@@ -1,25 +1,31 @@
 <?php
 
 // IMPORTS ---
-require 'autoload.php';
 
+// structural imports
+require 'autoload.php';
+use App\Core\Database;
+
+// model imports 
 use App\Models\Admin;
 use App\Models\RegularUser;
 
+// service imports 
 use App\Services\AuthService;
-use App\Services\TestService; // Import the new test service
+use App\Services\TestService; // for development
 
-use App\Core\Database;
 
 
 // DATABASE INIT ---
 
-// 1. Get the shared database connection
+// get db connection
 $pdo = Database::getConnection();
 
-// 2. Pass it to the AuthService
+// dependency injection
 $authService = new AuthService($pdo);
 $testService = new TestService($pdo);
+
+// test database functions
 
 // echo $testService->findUserByName("Test");
 echo $testService->listAllUsers();
@@ -30,24 +36,19 @@ echo $testService->listAllUsers();
 // STEPS ---
 
 // TODO: make the new user creation work with auth service
- 
-// Create an Admin user
-$admin = new Admin("Alice", "alice@example.com", "admin123");
- 
-// Create a Regular User
-$user = new RegularUser("Bob", "bob@example.com", "user123");
- 
+
 // Create AuthService
-$authService = new AuthService();
+$authService = new AuthService($pdo);
  
-// Admin Login
-echo $authService->authenticate($admin, "alice@example.com", "admin123") . "<br>";
- 
-// Regular User Login
-echo $authService->authenticate($user, "bob@example.com", "newpassword") . "<br>";
- 
-// Admin Logout
-echo $admin->logout();
+// regular  Login
+echo $authService->authenticate("test@mail.com", "password123") . "<br>";
+
+// session check
+print_r($_SESSION);
+
+
+// TODO: Admin Logout
+// echo $admin->logout();
 ?>
 
 

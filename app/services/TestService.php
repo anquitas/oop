@@ -4,16 +4,25 @@ namespace App\Services;
 // IMPORTS ---
 use PDO;
 
+
 // CLASS DEF ---
 class TestService {
 
-    // db connection to use inside service
-    private $db;
+    // PROPERTIES ---
 
-    // dependency injection inside constructor
+    private $db; // db connection to use inside service
+
+
+
+    // CONSTRUCTORS ---
+
+    
     public function __construct(PDO $db) {
+        // dependency injection inside constructor
         $this->db = $db;
     }
+
+    // METHODS ---
 
     // to test selection and records
     public function findUserByName($name) {

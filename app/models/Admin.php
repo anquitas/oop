@@ -9,25 +9,31 @@ use App\Core\LoggerTrait;
 
 // CLASS DEF --- Admin, AbstractUser, AuthInterface, LoggerTrait
 class Admin extends AbstractUser implements AuthInterface {
+
+	// TRAITS ---
 	use LoggerTrait;
  
+
+
 	// METHOD OVERRIDES ---
+
 	public function userRole() { // fra AbstractUser
     	return "Admin";
 	}
- 
 
-	// METHOD OVERRIDES ---
 	public function login($email, $password) { // fra AuthInterface
-    	if ($email === $this->email && password_verify($password, $this->password)) {
-        	$this->logActivity("Admin $this->name logged in.");
-        	return "Admin logged in successfully.";
-    	}
-    	return "Invalid credentials.";
+    	// 1. Specific Admin behavior (from LoggerTrait)
+    $this->logActivity("Admin " . $this->name . " accessed the system.");
+    
+    // 2. Set Admin-specific session data
+    $_SESSION['is_admin'] = true;
+    
+    return "Admin logged in successfully and activity logged.";
 	}
  
 	 
 	public function logout() { // fra AuthInterface
+			$_SESSION = [];
     	$this->logActivity("Admin $this->name logged out.");
     	return "Admin logged out.";
 	}
