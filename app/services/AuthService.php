@@ -65,7 +65,7 @@ class AuthService {
 
 	// TODO: function for register
 
-  public function register($name, $email, $password, $role = 'Regular User') {
+  public function register($name, $email, $password, $role = 'User') {
 
     // 1. Check if user exists
     $checkstatement = $this->db->prepare("SELECT id FROM users WHERE email = ?");

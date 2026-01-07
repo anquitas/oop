@@ -44,7 +44,7 @@ echo $testService->listAllUsers();
 // regular  Login
 // echo $authService->authenticate("test@mail.com", "password123") . "<br>";
 
-// echo $authService->register("test4", "test4@mail.com", "password123") . "<br>";
+// echo $authService->register("test5", "test5@mail.com", "password123") . "<br>";
 
 
 
