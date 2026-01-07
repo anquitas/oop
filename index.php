@@ -1,5 +1,7 @@
 <?php
 
+
+
 // IMPORTS ---
 
 // structural imports
@@ -18,14 +20,18 @@ use App\Services\TestService; // for development
 
 // DATABASE INIT ---
 
-// get db connection
-$pdo = Database::getConnection();
+$pdo = Database::getConnection(); // get db connection
 
-// dependency injection
-$authService = new AuthService($pdo);
+
+
+// SERVICE INIT ---
+
+$authService = new AuthService($pdo); // dependency injection
 $testService = new TestService($pdo);
 
-// test database functions
+
+
+// TEST DATABASE WITH TEST SERVICE ---
 
 // echo $testService->findUserByName("Test");
 echo $testService->listAllUsers();
@@ -34,18 +40,16 @@ echo $testService->listAllUsers();
 
 
 // STEPS ---
-
-// TODO: make the new user creation work with auth service
-
-// Create AuthService
-$authService = new AuthService($pdo);
  
 // regular  Login
-echo $authService->authenticate("test@mail.com", "password123") . "<br>";
-echo $authService->register("test4", "test4@mail.com", "password123") . "<br>";
+// echo $authService->authenticate("test@mail.com", "password123") . "<br>";
 
-// session check
-print_r($_SESSION);
+// echo $authService->register("test4", "test4@mail.com", "password123") . "<br>";
+
+
+
+// SESSION CHECK ---
+// print_r($_SESSION);
 
 
 // TODO: Admin Logout

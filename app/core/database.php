@@ -5,6 +5,10 @@ namespace App\Core;
 // IMPORTS ---
 use PDO;
 use PDOException;
+// use App\Helpers\ConsoleLog;
+// use function App\Helpers\ConsoleLog;
+require 'app/helpers/ConsoleLog.php'; 
+
 
 // CLASS DEF ---
 class Database {
@@ -47,7 +51,10 @@ class Database {
                 self::$instance = new PDO($dsn, $user, $pass, $options);
 
                 // log connection -- for test
-                echo "[LOG]: Connected to the database successfully.<br>";
+                ConsoleLog("[LOG]: Connected to the database successfully.");
+
+                // echo "[LOG]: Connected to the database successfully.<br>";
+                
             } catch (PDOException $e) {
                 // log connection -- for error
                 echo "[LOG]: Database connection failed: " . $e->getMessage() . "<br>";
