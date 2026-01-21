@@ -24,6 +24,10 @@ class Admin extends AbstractUser implements AuthInterface {
 	public function login($email, $password) { // fra AuthInterface
     	// 1. Specific Admin behavior (from LoggerTrait)
     $this->logActivity("Admin " . $this->name . " accessed the system.");
+
+		$_SESSION['user_id'] = $this->email;
+    $_SESSION['user_name'] = $this->name;
+    $_SESSION['role'] = $this->userRole();
     
     // 2. Set Admin-specific session data
     $_SESSION['is_admin'] = true;

@@ -117,7 +117,29 @@ class AuthService {
     }
 
 
+
+    public function updateUserName($email, $newName) {
+    try {
+        $sql = "UPDATE users SET name = ? WHERE email = ?";
+        $statement = $this->db->prepare($sql);
+        $statement->execute([$newName, $email]);
+
+        // Important: Update the session so the UI reflects the change immediately
+        $_SESSION['user_name'] = $newName;
+
+        return "Profile updated successfully!";
+    } catch (PDOException $e) {
+        return "Update error: " . $e->getMessage();
+    }
 }
+
+}
+
+
+
+
+
+
 ?>
 
 

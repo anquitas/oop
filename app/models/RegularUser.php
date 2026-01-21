@@ -21,6 +21,8 @@ class RegularUser extends AbstractUser implements AuthInterface {
     // Instead, we perform "Success" actions:
     $_SESSION['user_id'] = $this->email; // Example of starting a session
     $_SESSION['role'] = $this->userRole();
+
+		$_SESSION['user_name'] = $this->name;
     
     return "User " . $this->name . " logged in successfully.";
 	}

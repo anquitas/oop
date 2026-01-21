@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // If success, go to dashboard/index
     if (strpos($result, 'successfully') !== false) {
-        header("Location: index.php");
+        header("Location: dashboard.php");
         exit();
     } else {
         // If failure, save message to session and redirect to clear POST data

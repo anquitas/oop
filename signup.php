@@ -10,6 +10,7 @@ $message = "";
 
 // LOGIC HANDLING ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    
     $pdo = Database::getConnection();
     $authService = new AuthService($pdo);
     
@@ -62,6 +63,7 @@ ob_start();
         <label class="form-label">Password</label>
         <input type="password" name="password" class="form-control" required>
     </div>
+
     <!-- ACCAUNT TYPE INPUT -->
     <div class="mb-3">
         <label class="form-label">Account Type</label>
