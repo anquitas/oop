@@ -1,0 +1,5 @@
+# Ignore the entire notes folder
+notes/
+
+# Ignore all executable files
+*.exe
